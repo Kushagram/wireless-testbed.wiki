@@ -19,7 +19,7 @@ Solution: Instead of downloading a new key from the GENI portal,I generated a ne
 
 Note:The public half of your key pair should be located in the same directory as the private half, and should have the same name, but with a .pub at the end.
 
-After following above procedure, when I tried to ssh at my reserved time using the command
+After following above procedure, when I tried to ssh at my reserved time using the command:
          ssh -i ~/.ssh/id_rsa geni-kushagrm@outdoor.orbit-lab.org
          However the terminal shows the message: 
          ssh_exchange_identification: Connection closed by remote host
