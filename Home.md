@@ -23,8 +23,9 @@ After following above procedure, when I tried to ssh at my reserved time using t
          ssh -i ~/.ssh/id_rsa geni-kushagrm@outdoor.orbit-lab.org
          However the terminal shows the message: 
          ssh_exchange_identification: Connection closed by remote host
+         When I tried to do the same thing after an interval this time it showed Access denied(public key)
     
          I am not able to understand why am I getting this output?
          Also is it that the git bash does not support "omf" command?
- 
+         When I tried to do the same thing after an interval this time it showed Access denied(public key)
 
