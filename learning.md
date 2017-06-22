@@ -1,3 +1,3 @@
 # header
--j
-[I am in] (www.google.com)
++ j
+[I'm an inline-style link](https://www.google.com)
