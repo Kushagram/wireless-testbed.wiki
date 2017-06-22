@@ -12,3 +12,10 @@ i am a `sociologist`
  Quote break
 
 > nothing has been *completed*
+
+three or more...
+---
+`continued`
+_
+**to be or not to be**
+***
