@@ -19,3 +19,7 @@ three or more...
 ***
 **to be or not to be**
 ***
+i am an optimistic person
+
+i am not pessimistic
+i am sort of passionate
