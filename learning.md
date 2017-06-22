@@ -7,5 +7,8 @@ i am a `sociologist`
 |all     | is    | well  |
 
 > all work has been done 
+> *same* **line**
+ 
  Quote break
-> nothing has been completed
+
+> nothing has been *completed*
