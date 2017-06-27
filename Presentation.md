@@ -20,25 +20,25 @@ Ideally the bandwidth of the channel should be allotted in proportion to the num
 
 ## Run my Experiment
 
-In this experiment, I used the sb4 testbed on ORBIT. To reserve time on this testbed, log in to http://geni.orbit-lab.org, click on "Control Panel", click on "Scheduler", click on the grid squares corresponding to the "sb4" testbed and the date/time you want, and submit your reservation request. You may then complete the experiment at the reserved time.
+In this experiment, I used the sb4 testbed on ORBIT. To reserve time on this testbed, log in to http://geni.orbit-lab.org, click on "Control Panel", click on "Scheduler", click on the grid squares corresponding to the "outdoor" testbed and the date/time you want, and submit your reservation request. You may then complete the experiment at the reserved time.
 
 **Set up the testbed**
 
 At your reserved  time,	SSH into 
-`sb4.orbit-lab.org`.	
+`outdoor.orbit-lab.org`.	
 
 Load the `wifi-experiment.ndz` image onto the 8 nodes that you will use in your experiment-in my case:
 
-`omf load -i  wifi-experiment.ndz -t node1-1.sb4.orbit-lab.org,node1-2.sb4.orbit-lab.org,node1-3.sb4.orbit-lab.org,node1-4.sb4.orbit-lab.org,node1-5.sb4.orbit-lab.org,node1-6.sb4.orbit-lab.org,node1-7.sb4.orbit-lab.org,node1-8.sb4.orbit-lab.org,node1-9.sb4.orbit-lab.org`
+`omf load -i  wifi-experiment.ndz -t node1-1.outdoor.orbit-lab.org,node1-2.outdoor.orbit-lab.org,node1-3.outdoor.orbit-lab.org,node1-4.outdoor.orbit-lab.org,node1-5.outdoor.orbit-lab.org,node1-6.outdoor.orbit-lab.org,node1-7.outdoor.orbit-lab.org,node1-8.outdoor.orbit-lab.org,node1-9.outdoor.orbit-lab.org`
 
 (Note that the command above is all one line, and there are no spaces between the commas and the node names.)
 
 After this process is finished, turn your nodes on:
 
-`omf tell -a on -t node1-1.sb4.orbit-lab.org,node1-2.sb4.orbit-lab.org,node1-3.sb4.orbit-lab.org,node1-4.sb4.orbit-lab.org,node1-5.sb4.orbit-lab.org,node1-6.sb4.orbit-lab.org,node1-7.sb4.orbit-lab.org,node1-8.sb4.orbit-lab.org,node1-9.sb4.orbit-lab.org`
+`omf tell -a on -t node1-1.outdoor.orbit-lab.org,node1-2.outdoor.orbit-lab.org,node1-3.outdoor.orbit-lab.org,node1-4.outdoor.orbit-lab.org,node1-5.outdoor.orbit-lab.org,node1-6.outdoor.orbit-lab.org,node1-7.outdoor.orbit-lab.org,node1-8.outdoor.orbit-lab.org,node1-9.outdoor.orbit-lab.org`
 
 In this experiment we have reserved 2 terminals for each of the client nodes hence in all 6 terminals are there plus 3 terminals for the Access Point.
-Then open eight terminals, SSH into the sb4 testbed console with your GENI wireless username and keys, and SSH from there into each of the four nodes (using the username "root").
+Then open eight terminals, SSH into the outdoor testbed console with your GENI wireless username and keys, and SSH from there into each of the four nodes (using the username "root").
 
 Next ssh into each of the nodes on two terminals each. For example to ssh into node 1-3 run the following commands in each of the two terminals that you want to assign as node1-3:
 
@@ -48,8 +48,16 @@ Similarly repeat for node1-2,node1-3,node1-4 as well.
 
 **Note**: We would be making node1-1 the Access Point and node1-2,node1-3 and node1-4 the clients.
 
-SSH into one node from sb4 console and set it as a AP using HOSTAPD.We take that node as node1-1.
-Next install hostpad using: `sudo apt-get install hostapd`
+**Configure the wireless access points**
+
+SSH into one node from outdoor console and set it as a AP .We take that node as node1-1.On this node bring up the wifi interface with the following command:`ifconfig wlan0 up`
+
+Then, run the following command to set up a WiFi AP with ESSID "wireless1" and password "secretpassword":
+`create_ap -c 1 -n wlan0 wireless1 secretpassword`
+
+In the output you should see :
+ 
+`ap0: AP-ENABLED`
 
 After you are done with setting up the Access Point on node1-1, go to another terminal of the Access Point and set up its IP address by running the following command:`ifconfig wlan0 10.10.10.1`. Now let us connect each of the clients to this Access Point.
 
