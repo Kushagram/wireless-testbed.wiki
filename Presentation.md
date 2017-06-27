@@ -62,7 +62,11 @@ In the output you should see :
  
 `ap0: AP-ENABLED`
 
-After you are done with setting up the Access Point on node1-1, go to another terminal of the Access Point and set up its IP address by running the following command:`ifconfig wlan0 10.10.10.1`. Now let us connect each of the clients to this Access Point.
+After you are done with setting up the Access Point on node1-1, go to another terminal of the Access Point and set up its IP address by running the following command:
+
+`ifconfig wlan0 10.10.10.1`. 
+
+Now let us connect each of the clients to this Access Point.
 
 On each of the clients' terminal run the following commands:
 
@@ -124,7 +128,11 @@ Next start the sender to send the above script file:
 
 `ITGSend script_file -l send_log_file -x recv_log_file`
 
-In order to receive the above files run `ITGRecv` on each of the client' second terminals.
+In order to receive the above files run 
+
+`ITGRecv` 
+
+on each of the client' second terminals.
 
 After, all the ITGSend have finished sending the packets close all the receivers by using Ctrl-C.
 
