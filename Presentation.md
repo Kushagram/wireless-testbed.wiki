@@ -19,4 +19,21 @@ Right now in the steady state the bandwidth alloted to each station is c/4(where
 Ideally the bandwidth of the channel should be allotted in proportion to the number of flows rather than in proportion to the number of stations in contention for gaining the access.Hence in above case it should have been c/6 to each flow(since total number of flows is 6). Thus bandwidth allotted to each of the uplink station in the steady state would be c/6 and bandwidth allotted to the downlink station(Access Point) would be (3*c/6) *i.e* c/2. Now the station with more number of flows is getting more bandwidth which is what we ideally want.
 
 ## Run my Experiment
-u
+
+In this experiment, I used the sb4 testbed on ORBIT. To reserve time on this testbed, log in to http://geni.orbit-lab.org, click on "Control Panel", click on "Scheduler", click on the grid squares corresponding to the "sb4" testbed and the date/time you want, and submit your reservation request. You may then complete the experiment at the reserved time.
+
+**Set up the testbed*
+
+At your reserved  time,	SSH into 
+`sb4.orbit-lab.org`.	
+
+Load the `wifi-experiment.ndz` image onto the 8 nodes that you will use in your experiment-in my case:
+
+`omf load -i  wifi-experiment.ndz -t node1-1.sb4.orbit-lab.org,node1-2.sb4.orbit-lab.org,node1-3.sb4.orbit-lab.org,node1-4.sb4.orbit-lab.org,node1-5.sb4.orbit-lab.org,node1-6.sb4.orbit-lab.org,node1-7.sb4.orbit-lab.org,node1-8.sb4.orbit-lab.org,node1-9.sb4.orbit-lab.org`
+
+(Note that the command above is all one line, and there are no spaces between the commas and the node names.)
+
+After this process is finished, turn your nodes on:
+
+`omf tell -a on -t node1-1.sb4.orbit-lab.org,node1-2.sb4.orbit-lab.org,node1-3.sb4.orbit-lab.org,node1-4.sb4.orbit-lab.org,node1-5.sb4.orbit-lab.org,node1-6.sb4.orbit-lab.org,node1-7.sb4.orbit-lab.org,node1-8.sb4.orbit-lab.org,node1-9.sb4.orbit-lab.org`
+
