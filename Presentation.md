@@ -82,8 +82,11 @@ At the same time run `ITGRecv` on the AP terminal.
 Similarly if we want to send 3 flows of UDP packets with size 1200 bytes at the rate of 1000 packets/sec from the Access Point on another AP terminal,to create the script file run the following commands:
 
 `$ cat  >  script_file <<END
+
 > -a 10.10.10.3 -rp 8999 -T UDP -E 1000 -e 1200 -t 60000
+
 > -a 10.10.10.5 -rp 8999 -T UDP -E 1000 -e 1200 -t 60000
+
 > -a 10.10.10.6 -rp 8999 -T UDP -E 1000 -e 1200 -t 60000
 END`
 
