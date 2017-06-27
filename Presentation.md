@@ -48,10 +48,10 @@ Similarly repeat for node1-2,node1-3,node1-4 as well.
 
 **Note**: We would be making node1-1 the Access Point and node1-2,node1-3 and node1-4 the clients.
 
-SSH into one node from sb4 console and set it as a AP using HOSTAPD
+SSH into one node from sb4 console and set it as a AP using HOSTAPD.We take that node as node1-1.
 Next install hostpad using: `sudo apt-get install hostapd`
 
-After you are done with setting up the Access Point on node1-1 let us connect each of the clients to this Access Point.
+After you are done with setting up the Access Point on node1-1, go to another terminal of the Access Point and set up its IP address by running the following command:`ifconfig wlan0 10.10.10.1`. Now let us connect each of the clients to this Access Point.
 
 On each of the clients' terminal run the following commands:
 
@@ -60,12 +60,15 @@ First set up a Wifi configuration file :
 
 The `wpa_passphrase` utility turns your human-readable password ("secretpassword") into a preshared key (psk) format, and the results are redirected to a file. (You can see this file with `cat wpa.conf`.) 
 
-Finally connect to the network from each of the two stations with 
+Finally connect to the network from each of the two stations with:
 `wpa_supplicant -iwlan0 -cwpa.conf -B`
 
 Thereafter in order to ensure that you are connected to the Access Point run the following command:`iwconfig wlan0`
 
 Thereafter in order to assign the IP address to this node run :`ifconfig wlan0 10.10.10.X` where X is the number to the right of the hyphen in node1-X.*e.g.: for node1-4 it would X would be 4*
+
+In order to check that all the client node have indeed got connected to the Access Point run the following command:
+`ping -c 1 10.10.10.1`
 
 **Sending Traffic over the network**
 
