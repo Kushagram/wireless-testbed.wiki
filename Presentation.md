@@ -17,3 +17,6 @@ Right now in the steady state the bandwidth alloted to each station is c/4(where
 **_What should be the scenario to eliminate this unfairness?_**
 
 Ideally the bandwidth of the channel should be allotted in proportion to the number of flows rather than in proportion to the number of stations in contention for gaining the access.Hence in above case it should have been c/6 to each flow(since total number of flows is 6). Thus bandwidth allotted to each of the uplink station in the steady state would be c/6 and bandwidth allotted to the downlink station(Access Point) would be (3*c/6) *i.e* c/2. Now the station with more number of flows is getting more bandwidth which is what we ideally want.
+
+## Run my Experiment
+u
