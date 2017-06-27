@@ -37,11 +37,23 @@ After this process is finished, turn your nodes on:
 
 `omf tell -a on -t node1-1.sb4.orbit-lab.org,node1-2.sb4.orbit-lab.org,node1-3.sb4.orbit-lab.org,node1-4.sb4.orbit-lab.org,node1-5.sb4.orbit-lab.org,node1-6.sb4.orbit-lab.org,node1-7.sb4.orbit-lab.org,node1-8.sb4.orbit-lab.org,node1-9.sb4.orbit-lab.org`
 
-In this experiment we have reserved 2 terminals for each of the nodes hence in all 8 terminals are there plus 1 terminal where the testbed was set up as per the above instructions.
-Then open eight terminals, SSH into the sb4 testbed console with your GENI wireless username and keys, and SSH from there into each of the six nodes (using the username "root").
+In this experiment we have reserved 2 terminals for each of the client nodes hence in all 6 terminals are there plus 3 terminals for the Access Point.
+Then open eight terminals, SSH into the sb4 testbed console with your GENI wireless username and keys, and SSH from there into each of the four nodes (using the username "root").
 
 Next ssh into each of the nodes on two terminals each. For example to ssh into node 1-3 run the following commands in each of the two terminals that you want to assign as node1-3:
 
-`ssh root@node1-3`
+`ssh root@node1-1`
 
-Similarly repeat for node1-4,node1-5,node1-6 as well.
+Similarly repeat for node1-2,node1-3,node1-4 as well.
+
+SSH into one node from sb4 console and set it as a AP using HOSTAPD
+Next install hostpad using: `sudo apt-get install hostapd`
+
+**Sending Traffic over the network**
+We use D-ITG to generate traffic in the network.
+Install D-ITG on each of the nodes using :`sudo apt-get install d-itg`.For each flow of traffic you should run ITGSend on the sender node and ITGRecv on the receiver node.Hence for 3 uplink flows run ITGSend on each of the three 3 clients' terminal and and run ITGRecv on AP's terminal.For downlink we specify multiple flows in a script and run a single send session on the Access Point and 3 ITGRecv on each of the clients.
+
+For example in order to send 3 UDP packets with size of 400 bytes at the rate of 1000 packets/sec we should run 
+`ITGSend -a 10.10.10.4 -rp 7555 -T UDP -C 1000 -c 400 -t 60000 -l send.log -x recv.log` on all three clients.
+
+  
