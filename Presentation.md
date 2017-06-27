@@ -22,7 +22,7 @@ Ideally the bandwidth of the channel should be allotted in proportion to the num
 
 In this experiment, I used the sb4 testbed on ORBIT. To reserve time on this testbed, log in to http://geni.orbit-lab.org, click on "Control Panel", click on "Scheduler", click on the grid squares corresponding to the "sb4" testbed and the date/time you want, and submit your reservation request. You may then complete the experiment at the reserved time.
 
-**Set up the testbed*
+**Set up the testbed**
 
 At your reserved  time,	SSH into 
 `sb4.orbit-lab.org`.	
@@ -36,4 +36,6 @@ Load the `wifi-experiment.ndz` image onto the 8 nodes that you will use in your 
 After this process is finished, turn your nodes on:
 
 `omf tell -a on -t node1-1.sb4.orbit-lab.org,node1-2.sb4.orbit-lab.org,node1-3.sb4.orbit-lab.org,node1-4.sb4.orbit-lab.org,node1-5.sb4.orbit-lab.org,node1-6.sb4.orbit-lab.org,node1-7.sb4.orbit-lab.org,node1-8.sb4.orbit-lab.org,node1-9.sb4.orbit-lab.org`
+
+
 
