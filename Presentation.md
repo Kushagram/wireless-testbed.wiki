@@ -50,10 +50,32 @@ SSH into one node from sb4 console and set it as a AP using HOSTAPD
 Next install hostpad using: `sudo apt-get install hostapd`
 
 **Sending Traffic over the network**
+
 We use D-ITG to generate traffic in the network.
 Install D-ITG on each of the nodes using :`sudo apt-get install d-itg`.For each flow of traffic you should run ITGSend on the sender node and ITGRecv on the receiver node.Hence for 3 uplink flows run ITGSend on each of the three 3 clients' terminal and and run ITGRecv on AP's terminal.For downlink we specify multiple flows in a script and run a single send session on the Access Point and 3 ITGRecv on each of the clients.
 
 For example in order to send 3 UDP packets with size of 400 bytes at the rate of 1000 packets/sec we should run 
-`ITGSend -a 10.10.10.4 -rp 7555 -T UDP -C 1000 -c 400 -t 60000 -l send.log -x recv.log` on all three clients.
+`ITGSend -a 10.10.10.4 -rp 7555 -T UDP -E 1000 -e 400 -t 60000 -l send.log -x recv.log` on all three clients.
+At the same time run `ITGRecv` on the AP terminal.
+
+Similarly if we want to send 3 flows of UDP packets with size 1200 bytes at the rate of 1000 packets/sec from the Access Point on another AP terminal,to create the script file run the following commands:
+
+`$ cat > script_file <<END
+> -a 10.10.10.3 -rp 8999 -T UDP -E 1000 -e 1200 -t 60000
+> -a 10.10.10.5 -rp 8999 -T UDP -E 1000 -e 1200 -t 60000
+> -a 10.10.10.6 -rp 8999 -T UDP -E 1000 -e 1200 -t 60000
+END`
+
+Next start the sender to send the above script file:
+
+`ITGSend script_file -l send_log_file -x recv_log_file`
+
+In order to receive the above files run `ITGRecv` on each of the client' second terminals.
+
+After all the ITGSend have finished sending the packets close all the receivers by using Ctrl-C.
+
+Next in order to analyze the packets sent run `ITGDec recv_log_file` on each of the clients' receiving terminals whereas run `ITGDec recv.log` on the AP's receiving terminal.
+
+ 
 
   
