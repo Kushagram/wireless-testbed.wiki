@@ -37,5 +37,11 @@ After this process is finished, turn your nodes on:
 
 `omf tell -a on -t node1-1.sb4.orbit-lab.org,node1-2.sb4.orbit-lab.org,node1-3.sb4.orbit-lab.org,node1-4.sb4.orbit-lab.org,node1-5.sb4.orbit-lab.org,node1-6.sb4.orbit-lab.org,node1-7.sb4.orbit-lab.org,node1-8.sb4.orbit-lab.org,node1-9.sb4.orbit-lab.org`
 
+In this experiment we have reserved 2 terminals for each of the nodes hence in all 8 terminals are there plus 1 terminal where the testbed was set up as per the above instructions.
+Then open eight terminals, SSH into the sb4 testbed console with your GENI wireless username and keys, and SSH from there into each of the six nodes (using the username "root").
 
+Next ssh into each of the nodes on two terminals each. For example to ssh into node 1-3 run the following commands in each of the two terminals that you want to assign as node1-3:
 
+`ssh root@node1-3`
+
+Similarly repeat for node1-4,node1-5,node1-6 as well.
