@@ -148,4 +148,11 @@ on the AP's receiving terminal.
 
 ## Results
 
+We can notice that as the total demand increases the existing CSMA/CA protocol which forms the basis of operation is designed such that it favours the uplink traffic traffic volume which is clearly evident from the stacked bar graph obtained from the data set.The graph has been obtained using a software known as `plotly`,since for higher total demand values the share of uplink traffic is more than that of downlink traffic.
+
+We also notice that higher bandwidth values of the channel also favour uplink over downlink as the the uplink to downlink ratio continues to increase till it reaches in the proximity of the theoretically correct value.
+
+All the above observations are probably due to the issue of congestion and unfairness that is inherited from the CSMA/CA protocol since the access to the channels is random *i.e.* all the stations have equal probability of getting access to the channel. 
+
+
   
