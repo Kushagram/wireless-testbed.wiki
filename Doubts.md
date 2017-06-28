@@ -20,7 +20,7 @@ The problem that I am facing is how to write a script and where to write it in o
 
 I would be highly obliged if you would give a detailed explanation because I believe that this post experiment analysis is of prime importance.
 
-I had tried to follow the command given on orbit-site for post experiment analysis:
+I had tried to paste the following command on another tab as mentioned on orbit-site for post experiment analysis:
 
 `http://console.outdoor.orbit-lab.org:5054/result/dumpDatabase?expID=default_slice-2017-6-28t01.26.35.330-04.00`
 
@@ -35,3 +35,4 @@ But I got the following output:
 `--`
 
 `ERROR: Database /var/lib/oml2/default_slice-2017-6-28t01.26.35.330-04.00.sq3 does not exist on this OML server` 
+
