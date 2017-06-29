@@ -162,6 +162,12 @@ on each of the clients' receiving terminals whereas run
 
 on the AP's receiving terminal.
 
+In between trials of experiments with the same parameters, you would just change the "TRIAL" variable, e.g. run
+ 
+`TRIAL=2`
+ 
+on all the nodes, and then run the same ITGSend commands (with the variable embedded in them!). When you start a new set of parameters (four times), you would run the whole block of four lines to set all four variables.
+
 ## Results
 
 We can notice that as the total demand increases the existing CSMA/CA protocol which forms the basis of operation is designed such that it favours the uplink traffic volume which is clearly evident from the stacked bar graph obtained from the data set.The graph has been obtained using a software known as `plotly`. Note that for higher total demand values, the share of uplink traffic is more than that of downlink traffic.
