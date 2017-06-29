@@ -29,13 +29,13 @@ At your reserved  time,	SSH into
 
 Load the `wifi-experiment.ndz` image onto the 8 nodes that you will use in your experiment-in my case:
 
-`omf load -i  wifi-experiment.ndz -t node1-1.outdoor.orbit-lab.org,node1-2.outdoor.orbit-lab.org,node1-3.outdoor.orbit-lab.org,node1-4.outdoor.orbit-lab.org,node1-5.outdoor.orbit-lab.org,node1-6.outdoor.orbit-lab.org,node1-7.outdoor.orbit-lab.org,node1-8.outdoor.orbit-lab.org,node1-9.outdoor.orbit-lab.org`
+`omf load -i  wifi-experiment.ndz -t node1-1.outdoor.orbit-lab.org,node1-2.outdoor.orbit-lab.org,node1-3.outdoor.orbit-lab.org,node1-4.outdoor.orbit-lab.org`
 
 (Note that the command above is all one line, and there are no spaces between the commas and the node names.)
 
 After this process is finished, turn your nodes on:
 
-`omf tell -a on -t node1-1.outdoor.orbit-lab.org,node1-2.outdoor.orbit-lab.org,node1-3.outdoor.orbit-lab.org,node1-4.outdoor.orbit-lab.org,node1-5.outdoor.orbit-lab.org,node1-6.outdoor.orbit-lab.org,node1-7.outdoor.orbit-lab.org,node1-8.outdoor.orbit-lab.org,node1-9.outdoor.orbit-lab.org`
+`omf tell -a on -t node1-1.outdoor.orbit-lab.org,node1-2.outdoor.orbit-lab.org,node1-3.outdoor.orbit-lab.org,node1-4.outdoor.orbit-lab.org`
 
 In this experiment we have reserved 2 terminals for each of the client nodes hence in all 6 terminals are there plus 3 terminals for the Access Point.
 Then open eight terminals, SSH into the outdoor testbed console with your GENI wireless username and keys, and SSH from there into each of the four nodes (using the username "root").
@@ -92,9 +92,23 @@ where X is the number to the right of the hyphen in node1-X. *e.g.: for node1-4 
 
 In order to check that all the client node have indeed got connected to the Access Point run the following command:
 
-`ping -c 1 10.10.10.1`
+`ping -c 1 node1-1`
 
 **Sending Traffic over the network**
+
++ On the node that will generate the downlink traffic, create four separate "send.txt" files to begin with, and name  them according to the packet rate: `send-150.txt, send-300.txt, send-450.txt, send-600.txt`
+
++     When you run the experiment, use bash variables to fill in the name of the node, the experiment parameters, and the trial number in the log file names. For example, at the beginning of an experiment run, you would run (on all the nodes):
+
+`UPRATE=50`
+
+`DOWNRATE=150`
+
+`NODE='node name'`
+
+`TRIAL=1`
+
+Similarly when you change the uprate and downrate then run all the above four commands on all the nodes again.
 
 We use D-ITG to generate traffic in the network.
 
@@ -104,45 +118,47 @@ Install D-ITG on each of the nodes using:
 
 For each flow of traffic you should run ITGSend on the sender node and ITGRecv on the receiver node.Hence for 3 uplink flows run ITGSend on each of the three 3 clients' terminal and and run ITGRecv on AP's terminal.For downlink we specify multiple flows in a script and run a single send session on the Access Point and 3 ITGRecv on each of the clients.
 
-For example in order to send 3 UDP packets with size of 400 bytes at the rate of 1000 packets/sec we should run the following command:
+Then, on the UL-generating nodes *i.e* node1-2,node1-3,node1-4, you would run e.g.
  
-`ITGSend -a 10.10.10.4 -rp 7555 -T UDP -E 1000 -e 400 -t 60000 -l send.log -x recv.log` 
+`ITGSend -a node1-1 -rp 7555 -T UDP -C "$UPRATE" -c 1000 -t 60000 -x "$UPRATE-$DOWNRATE-$TRIAL-$NODE-rx.log" -l "$UPRATE-$DOWNRATE-$TRIAL-$NODE-tx.log"`
 
-on all three clients.
+ At the same time run `ITGRecv` on the receiving AP terminal.
 
-At the same time run `ITGRecv` on the AP terminal.
-
-Similarly if we want to send 3 flows of UDP packets with size 1200 bytes at the rate of 1000 packets/sec from the Access Point on another AP terminal,to create the script file run the following commands:
+Similarly if we want to send 3 flows of UDP packets with size 1000 bytes at the rate of $DOWNRATE from the Access Point on another AP terminal,to create the script file run the following commands:
 
 `$ cat  >  script_file <<END`
 
-> `-a 10.10.10.3 -rp 8999 -T UDP -E 1000 -e 1200 -t 60000`
+> `-a node1-2 -rp 8999 -T UDP -C "$DOWNRATE"  -c 1000 -t 60000`
 
-> `-a 10.10.10.5 -rp 8999 -T UDP -E 1000 -e 1200 -t 60000`
+> `-a node1-3 -rp 8999 -T UDP -C "$DOWNRATE" -c 1000 -t 60000`
 
-> `-a 10.10.10.6 -rp 8999 -T UDP -E 1000 -e 1200 -t 60000`
+> `-a node1-4 -rp 8999 -T UDP -C "$DOWNRATE" -c 1000 -t 60000`
 
 `END`
 
 Next start the sender to send the above script file:
 
-`ITGSend script_file -l send_log_file -x recv_log_file`
+`ITGSend send-"$DOWNRATE".txt -x "$UPRATE-$DOWNRATE-$TRIAL-$NODE-rx.log" -l "$UPRATE-$DOWNRATE-$TRIAL-$NODE-tx.log"`
+ 
+Then, your log files will be nicely named with all the details in them, e.g. 
+ 
+`50-150-1-node1-4-tx.log 50-150-1-node1-4-rx.log`
 
 In order to receive the above files run 
 
 `ITGRecv` 
 
-on each of the client' second terminals.
+on each of the client' receiving terminals.
 
 After, all the ITGSend have finished sending the packets close all the receivers by using Ctrl-C.
 
 Next in order to analyze the bitrates of the packets sent run 
 
-`ITGDec recv_log_file` 
+`ITGDec "$UPRATE-$DOWNRATE-$TRIAL-$NODE-tx.log"` 
 
 on each of the clients' receiving terminals whereas run 
 
-`ITGDec recv.log` 
+`ITGDec "$UPRATE-$DOWNRATE-$TRIAL-$NODE-tx.log"` 
 
 on the AP's receiving terminal.
 
