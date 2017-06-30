@@ -179,6 +179,9 @@ We can notice that as the total demand increases the existing CSMA/CA protocol w
 We notice that as the total traffic generated remains within the bounds of total available bandwidth the uplink to downlink ratio increases steadily, but for values of traffic beyond the available bandwidth the effect of uplink traffic domination over downlink traffic becomes predominant.Further for any small increase in total traffic the downlink is significantly starved by the uplink.Hence the uplink to downlink ratio increases at a sharp rate which is evident from the slope of the third line.
 
 All the above observations are probably due to the issue of congestion and unfairness that is inherited from the CSMA/CA protocol since the access to the channels is random *i.e.* all the stations have equal probability of getting access to the channel. 
+ 
+The line graph that should have been ideally obtained is:
+
 
 
   
