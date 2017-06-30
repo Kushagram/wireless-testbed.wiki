@@ -16,7 +16,7 @@ Right now in the steady state the bandwidth alloted to each station is c/4(where
 
 **_What should be the scenario to eliminate this unfairness?_**
 
-Ideally the bandwidth of the channel should be allotted in proportion to the number of flows rather than in proportion to the number of stations in contention for gaining the access.Hence in above case it should have been c/6 to each flow(since total number of flows is 6). Thus bandwidth allotted to each of the uplink station in the steady state would be c/6 and bandwidth allotted to the downlink station(Access Point) would be (3*c/6) *i.e* c/2. Now the station with more number of flows is getting more bandwidth which is what we ideally want.
+Ideally the bandwidth of the channel should be allotted in proportion to the number of flows rather than in proportion to the number of stations in contention for gaining the access.Hence in above case it should have been c/6 to each flow(since total number of flows is 6). Thus bandwidth allotted to each of the uplink station in the steady state would be c/6 and bandwidth allotted to the downlink station(Access Point) would be (3*c/6) *i.e* c/2. Now the station with more number of flows is getting more bandwidth which is what we ideally want.Or we can implement the protocol in such a way that the AP has greater chance of access to the channel.This can probably be achieved by instead of sending ACK frames all alone they can be sent along with any pending sequences in the queue.Hence in this way the next sequence gets transmitted during the SIFS interval itself without having to face any contention as no station tries to send unless it finds the channel empty for a period equal to DIFS.  
 
 ## Run my Experiment
 
@@ -100,13 +100,15 @@ In order to check that all the client node have indeed got connected to the Acce
 
 +     When you run the experiment, use bash variables to fill in the name of the node, the experiment parameters, and the trial number in the log file names. For example, at the beginning of an experiment run, you would run (on all the nodes):
 
-`UPRATE=50`
+```
+UPRATE=50
 
-`DOWNRATE=150`
+DOWNRATE=150
 
-`NODE='node name'`
+NODE='node name'
 
-`TRIAL=1`
+TRIAL=1
+```
 
 Similarly when you change the uprate and downrate then run all the above four commands on all the nodes again.
 
@@ -126,15 +128,17 @@ Then, on the UL-generating nodes *i.e* node1-2,node1-3,node1-4, you would run e.
 
 Similarly if we want to send 3 flows of UDP packets with size 1000 bytes at the rate of $DOWNRATE from the Access Point on another AP terminal,to create the script file run the following commands:
 
-`$ cat  >  script_file <<END`
+```
+$ cat  >  script_file <<END
 
-> `-a node1-2 -rp 8999 -T UDP -C "$DOWNRATE"  -c 1000 -t 60000`
+> -a node1-2 -rp 8999 -T UDP -C "$DOWNRATE"  -c 1000 -t 60000
 
-> `-a node1-3 -rp 8999 -T UDP -C "$DOWNRATE" -c 1000 -t 60000`
+> -a node1-3 -rp 8999 -T UDP -C "$DOWNRATE" -c 1000 -t 60000
 
-> `-a node1-4 -rp 8999 -T UDP -C "$DOWNRATE" -c 1000 -t 60000`
+> -a node1-4 -rp 8999 -T UDP -C "$DOWNRATE" -c 1000 -t 60000
 
-`END`
+END
+```
 
 Next start the sender to send the above script file:
 
@@ -172,7 +176,7 @@ on all the nodes, and then run the same ITGSend commands (with the variable embe
 
 We can notice that as the total demand increases the existing CSMA/CA protocol which forms the basis of operation is designed such that it favours the uplink traffic volume which is clearly evident from the stacked bar graph obtained from the data set.The graph has been obtained using a software known as `plotly`. Note that for higher total demand values, the share of uplink traffic is more than that of downlink traffic.
 
-We also notice that higher bandwidth values of the channel also favour uplink over downlink as the the uplink to downlink ratio continues to increase till it reaches in the proximity of the theoretically correct value.
+We notice that as the total traffic generated remains within the bounds of total available bandwidth the uplink to downlink ratio increases steadily, but for values of traffic beyond the available bandwidth the effect of uplink traffic domination over downlink traffic becomes predominant.Further for any small increase in total traffic the downlink is significantly starved by the uplink.Hence the uplink to downlink ratio increases at a sharp rate which is evident from the slope of the third line.
 
 All the above observations are probably due to the issue of congestion and unfairness that is inherited from the CSMA/CA protocol since the access to the channels is random *i.e.* all the stations have equal probability of getting access to the channel. 
 
