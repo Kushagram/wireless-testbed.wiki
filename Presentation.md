@@ -182,11 +182,11 @@ All the above observations are probably due to the issue of congestion and unfai
  
 The line graph that should have been ideally obtained is:
 
-![](https://drive.google.com/drive/folders/0B6tTaftx_pYJNmlSSXdOWDdxTlU)
+![Unfairness depicted](https://drive.google.com/drive/folders/0B6tTaftx_pYJNmlSSXdOWDdxTlU)
 
 However what we have obtained is:
 
-![](https://drive.google.com/drive/folders/0B6tTaftx_pYJNmlSSXdOWDdxTlU)
+![Unfairness depicted](https://drive.google.com/drive/folders/0B6tTaftx_pYJNmlSSXdOWDdxTlU)
 
 
   
