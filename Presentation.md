@@ -174,7 +174,7 @@ on all the nodes, and then run the same ITGSend commands (with the variable embe
 
 ## Results
 
-We can notice that as the total demand increases the existing CSMA/CA protocol which forms the basis of operation is designed such that it favours the uplink traffic volume which is clearly evident from the stacked bar graph obtained from the data set.The graph has been obtained using a software known as `plotly`. Note that for higher total demand values, the share of uplink traffic is more than that of downlink traffic.
+We can notice that as the total demand increases the existing CSMA/CA protocol which forms the basis of operation is designed such that it favours the uplink traffic volume which is clearly evident from the line graph obtained from the data set.The graph has been obtained using a software known as `plotly`. Note that for higher total demand values, the share of uplink traffic is more than that of downlink traffic.
 
 We notice that as the total traffic generated remains within the bounds of total available bandwidth the uplink to downlink ratio increases steadily, but for values of traffic beyond the available bandwidth the effect of uplink traffic domination over downlink traffic becomes predominant.Further for any small increase in total traffic the downlink is significantly starved by the uplink.Hence the uplink to downlink ratio increases at a sharp rate which is evident from the slope of the third line.
 
