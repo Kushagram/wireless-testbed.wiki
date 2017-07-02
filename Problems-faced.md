@@ -12,7 +12,7 @@ then it implies the ping request from the client cannot find its route to the de
 
 + The packet reaches the destination network but fails to find the the path to the destination host.
 
-In order to rectify the problem I have tried two things first I ran the following commands on the AP terminal
+In a similar fashion I had set up one AP(which was opened up in two terminals) and one client. On the first erminal of AP I ran the following command:
 
 `ifconfig wlan0 up`
 
