@@ -12,6 +12,35 @@ then it implies the ping request from the client cannot find its route to the de
 
 + The packet reaches the destination network but fails to find the the path to the destination host.
 
+In order to rectify the problem I have tried two things first I ran the following commands on the AP terminal
 
+`ifconfig wlan0 up`
 
-+ 
+`create_ap - c 1 -n wlan0 wireless1 secretpassword`
+
+Thereafter on the second AP terminal I set up the IP address by running the following command:
+
+`ifconfig wlan0 10.10.10.1`
+
+Thereafter on the client's terminal I entered the following commands:
+
+`wpa_passphrase wireless1 secretpassword > wpa.conf`
+
+`wpa_supplicant -iwlan0 -cwpa.conf -B`
+
+Now when I checked for the connectivity issue by pinging to node1-1 *i.e.* the Access Point:
+
+`ping -c 1 10.10.10.1`
+
+The output was:
+
+```
+PING 10.10.10.1 (10.10.10.1) 56(84) bytes of data.
+
+From 10.10.10.2 icmp_seq=1 Destination Host Unreachable
+
+--- 10.10.10.1 ping statistics ---
+
+1 packets transmitted, 0 received, +1 errors, 100% packet loss, time 0ms
+
+``` 
