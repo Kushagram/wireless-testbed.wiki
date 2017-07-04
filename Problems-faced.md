@@ -44,3 +44,24 @@ From 10.10.10.2 icmp_seq=1 Destination Host Unreachable
 1 packets transmitted, 0 received, +1 errors, 100% packet loss, time 0ms
 
 ``` 
+
+When I ran the `ifconfig` command on node1-1 corresponding to the terminal of AP1 to verify that the IP address and subnet are what I think they are since interfaces can **lose** or **change** their IP address if there are multiple background processes all trying to control the interface at the same time.
+
+What I indeed found out was that if I was running: 
+
+`ping -c 1 10.10.10.1` 
+
+on the terminal of node1-2 then it showed that `Destination host was unreachable`.
+
+But on running 
+
+`ping -c 1 10.40.1.1`
+
+where 10.40.1.1 is the IP address of eth1 interface on AP.
+
+This IP address of eth1 interface can be found by running `ifconfig` on all the nodes.
+
+Hence I think that wlan0 is no longer the interface therefore the IP address of eth1 would be used for all the communication between any pair of nodes.
+
+Now I was planning to proceed with the IP address of this eth1 interface instead of wlan0, so I wanted to know whether it would cause any issues as was the case when I had used the node name for sending data packets.
+
