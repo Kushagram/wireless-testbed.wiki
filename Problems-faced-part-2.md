@@ -1,4 +1,4 @@
-## Setting up the network
+**Setting up the network**
 
 Load the `wifi-experiment.ndz` image onto the 8 nodes that you will use in your experiment-in my case:
 
