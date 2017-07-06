@@ -89,3 +89,5 @@ Next I ran the ifconfig and iwconfig commands on both the AP and node1-2 termina
 Thereafter I followed usual instructions for generating traffic using D-ITG as mentioned in the **Presentation** wiki page.
 
 But again the uplink and downlink values that I was getting for each node were similar to the ones that I had obtained when I had used node name instead of the IP address.
+
+I am not able to figure out why is it happening so?
