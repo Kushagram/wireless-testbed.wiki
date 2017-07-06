@@ -56,15 +56,11 @@ SSH into one node from outdoor console and set it as a AP .We take that node as 
 
 Then, run the following command to set up a WiFi AP with ESSID "wireless1" and password "secretpassword":
 
-`create_ap -c 1 -n wlan0 wireless1 secretpassword`
+`create_ap -c 1 -n -g 10.10.10.1 wlan0 wireless1 secretpassword`
 
 In the output you should see :
  
 `ap0: AP-ENABLED`
-
-After you are done with setting up the Access Point on node1-1, go to another terminal of the Access Point and set up its IP address by running the following command:
-
-`ifconfig wlan0 10.10.10.1`. 
 
 Now let us connect each of the clients to this Access Point.
 
@@ -76,13 +72,13 @@ First set up a Wifi configuration file :
 
 The `wpa_passphrase` utility turns your human-readable password ("secretpassword") into a preshared key (psk) format, and the results are redirected to a file. (You can see this file with `cat wpa.conf`.) 
 
+Then bring up the wireless interface using:
+
+`ifconfig wlan0 up`
+
 Finally connect to the network from each of the two stations with:
 
 `wpa_supplicant -iwlan0 -cwpa.conf -B`
-
-Thereafter in order to ensure that you are connected to the Access Point run the following command:
-
-`iwconfig wlan0`
 
 Thereafter in order to assign the IP address to this node run :
 
@@ -122,7 +118,7 @@ For each flow of traffic you should run ITGSend on the sender node and ITGRecv o
 
 Then, on the UL-generating nodes *i.e* node1-2,node1-3,node1-4, you would run e.g.
  
-`ITGSend -a node1-1 -rp 7555 -T UDP -C "$UPRATE" -c 1000 -t 60000 -x "$UPRATE-$DOWNRATE-$TRIAL-$NODE-rx.log" -l "$UPRATE-$DOWNRATE-$TRIAL-$NODE-tx.log"`
+`ITGSend -a 10.10.10.1 -rp 7555 -T UDP -C "$UPRATE" -c 1000 -t 60000 -x "$UPRATE-$DOWNRATE-$TRIAL-$NODE-rx.log" -l "$UPRATE-$DOWNRATE-$TRIAL-$NODE-tx.log"`
 
  At the same time run `ITGRecv` on the receiving AP terminal.
 
@@ -131,11 +127,11 @@ Similarly if we want to send 3 flows of UDP packets with size 1000 bytes at the 
 ```
 $ cat  >  script_file <<END
 
-> -a node1-2 -rp 8999 -T UDP -C "$DOWNRATE"  -c 1000 -t 60000
+> -a 10.10.10.2 -rp 8999 -T UDP -C "$DOWNRATE"  -c 1000 -t 60000
 
-> -a node1-3 -rp 8999 -T UDP -C "$DOWNRATE" -c 1000 -t 60000
+> -a 10.10.10.3 -rp 8999 -T UDP -C "$DOWNRATE" -c 1000 -t 60000
 
-> -a node1-4 -rp 8999 -T UDP -C "$DOWNRATE" -c 1000 -t 60000
+> -a 10.10.10.4 -rp 8999 -T UDP -C "$DOWNRATE" -c 1000 -t 60000
 
 END
 ```
@@ -180,13 +176,7 @@ We notice that as the total traffic generated remains within the bounds of total
 
 All the above observations are probably due to the issue of congestion and unfairness that is inherited from the CSMA/CA protocol since the access to the channels is random *i.e.* all the stations have equal probability of getting access to the channel. 
  
-The line graph that should have been ideally obtained is:
 
-
-
-However what we have obtained is:
-
-![](https://drive.google.com/open?id=0B6tTaftx_pYJT2pyUzBra0x2Um8)
 
 
   
