@@ -90,4 +90,249 @@ Thereafter I followed usual instructions for generating traffic using D-ITG as m
 
 But again the uplink and downlink values that I was getting for each node were similar to the ones that I had obtained when I had used node name instead of the IP address.
 
+I have given below the output for DOWNRATE=600 and UPRATE=200:
+
+On node1-2 on running the command `ITGDec "$UPRATE-$DOWNRATE-$TRIAL-$NODE-tx.log"`
+
+```
+Number of flows          =             1
+
+Total time               =     59.996859 s
+
+Total packets            =          4736
+
+Minimum delay            =      0.000000 s
+
+Maximum delay            =      0.000000 s
+
+Average delay            =      0.000000 s
+
+Average jitter           =      0.000000 s
+
+Delay standard deviation =      0.000000 s
+
+Bytes received           =       4736000
+
+Average bitrate          =    631.499726 Kbit/s
+
+Average packet rate      =     78.937466 pkt/s
+
+Packets dropped          =             0 (0.00 %)
+
+Average loss-burst size  =             0 pkt
+
+Error lines              =             0
+```
+ON node1-3 on running the command `ITGDec "$UPRATE-$DOWNRATE-$TRIAL-$NODE-tx.log"`
+
+```
+Number of flows          =             1
+
+Total time               =     59.991478 s
+
+Total packets            =          2229
+
+Minimum delay            =      0.000000 s
+
+Maximum delay            =      0.000000 s
+
+Average delay            =      0.000000 s
+
+Average jitter           =      0.000000 s
+
+Delay standard deviation =      0.000000 s
+
+Bytes received           =       2229000
+
+Average bitrate          =    297.242218 Kbit/s
+
+Average packet rate      =     37.155277 pkt/s
+
+Packets dropped          =             0 (0.00 %)
+
+Average loss-burst size  =             0 pkt
+
+Error lines              =             0
+----------------------------------------
+```
+
+ON node1-3 on running the command `ITGDec "$UPRATE-$DOWNRATE-$TRIAL-$NODE-tx.log"` output was:
+
+```
+Number of flows          =             1
+
+Total time               =     59.995251 s
+
+Total packets            =          6184
+
+Minimum delay            =      0.000000 s
+
+Maximum delay            =      0.000000 s
+
+Average delay            =      0.000000 s
+
+Average jitter           =      0.000000 s
+
+Delay standard deviation =      0.000000 s
+
+Bytes received           =       6184000
+
+Average bitrate          =    824.598600 Kbit/s
+
+Average packet rate      =    103.074825 pkt/s
+
+Packets dropped          =             0 (0.00 %)
+
+Average loss-burst size  =             0 pkt
+
+Error lines              =             0
+```
+
+On node1-1 on running the command `ITGDec "$UPRATE-$DOWNRATE-$TRIAL-$NODE-tx.log"` output was:
+
+```
+Flow number: 1
+
+From 10.10.10.1:33220
+
+To    10.10.10.2:8999
+
+----------------------------------------------------------
+
+Total time               =     59.345538 s
+
+Total packets            =          4279
+
+Minimum delay            =      0.000000 s
+
+Maximum delay            =      0.000000 s
+
+Average delay            =      0.000000 s
+
+Average jitter           =      0.000000 s
+
+Delay standard deviation =      0.000000 s
+
+Bytes received           =       4279000
+
+Average bitrate          =    576.825169 Kbit/s
+
+Average packet rate      =     72.103146 pkt/s
+
+Packets dropped          =             0 (0.00 %)
+
+Average loss-burst size  =      0.000000 pkt
+
+----------------------------------------------------------
+
+----------------------------------------------------------
+
+Flow number: 3
+
+From 10.10.10.1:60744
+
+To    10.10.10.4:8999
+
+----------------------------------------------------------
+
+Total time               =     59.245708 s
+
+Total packets            =          3937
+
+Minimum delay            =      0.000000 s
+
+Maximum delay            =      0.000000 s
+
+Average delay            =      0.000000 s
+
+Average jitter           =      0.000000 s
+
+Delay standard deviation =      0.000000 s
+
+Bytes received           =       3937000
+
+Average bitrate          =    531.616569 Kbit/s
+
+Average packet rate      =     66.452071 pkt/s
+
+Packets dropped          =             0 (0.00 %)
+
+Average loss-burst size  =      0.000000 pkt
+
+----------------------------------------------------------
+
+----------------------------------------------------------
+
+Flow number: 2
+
+From 10.10.10.1:44037
+
+To    10.10.10.3:8999
+
+----------------------------------------------------------
+
+Total time               =     59.109273 s
+
+Total packets            =          4103
+
+Minimum delay            =      0.000000 s
+
+Maximum delay            =      0.000000 s
+
+Average delay            =      0.000000 s
+
+Average jitter           =      0.000000 s
+
+Delay standard deviation =      0.000000 s
+
+Bytes received           =       4103000
+
+Average bitrate          =    555.310501 Kbit/s
+
+Average packet rate      =     69.413813 pkt/s
+
+Packets dropped          =             0 (0.00 %)
+
+Average loss-burst size  =      0.000000 pkt
+
+----------------------------------------------------------
+
+__________________________________________________________
+
+****************  TOTAL RESULTS   ******************
+
+__________________________________________________________
+
+Number of flows          =             3
+
+Total time               =     59.345538 s
+
+Total packets            =         12319
+
+Minimum delay            =      0.000000 s
+
+Maximum delay            =      0.000000 s
+
+Average delay            =      0.000000 s
+
+Average jitter           =      0.000000 s
+
+Delay standard deviation =      0.000000 s
+
+Bytes received           =      12319000
+
+Average bitrate          =   1660.647175 Kbit/s
+
+Average packet rate      =    207.580897 pkt/s
+
+Packets dropped          =             0 (0.00 %)
+
+Average loss-burst size  =             0 pkt
+
+Error lines              =             0
+
+----------------------------------------
+```
+CLearly the uplink to downlink ratio is not going to be somewhere around 3(as we expect it to be) rather it would be greater than one but close to it.
+
 I am not able to figure out why is it happening so?
