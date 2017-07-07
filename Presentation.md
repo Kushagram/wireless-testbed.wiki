@@ -64,7 +64,7 @@ In the output you should see :
 
 Now let us connect each of the clients to this Access Point.
 
-On **one of the clients' terminal** run the following commands(because running the following commands on multiple terminals of the same client would lead to multiple processes running in the background eventually leading to the failure of the wireless network):
+**On one of the clients' terminal run the following commands(because running the following commands on multiple terminals of the same client would lead to multiple processes running in the background eventually leading to the failure of the wireless network)**:
 
 First set up a Wifi configuration file : 
 
@@ -72,11 +72,11 @@ First set up a Wifi configuration file :
 
 The `wpa_passphrase` utility turns your human-readable password ("secretpassword") into a preshared key (psk) format, and the results are redirected to a file. (You can see this file with `cat wpa.conf`.) 
 
-Then bring up the wireless interface using:
+Then bring up the wireless interface using(** don't forget this step**:
 
 `ifconfig wlan0 up`
 
-Finally connect to the network from each of the two stations with:
+Finally connect to the network with:
 
 `wpa_supplicant -iwlan0 -cwpa.conf -B`
 
@@ -86,7 +86,7 @@ Thereafter in order to assign the IP address to this node run :
 
 where X is the number to the right of the hyphen in node1-X. *e.g.: for node1-4 it would X would be 4*
 
-In order to check that all the client node have indeed got connected to the Access Point run the following command:
+In order to check that all the client node have indeed got connected to the Access Point run the following command from the client node whose connectivity you want to verify:
 
 `ping -c 1 10.10.10.1`
 
@@ -127,11 +127,11 @@ Similarly if we want to send 3 flows of UDP packets with size 1000 bytes at the 
 ```
 $ cat  >  script_file <<END
 
-> -a 10.10.10.2 -rp 8999 -T UDP -C "$DOWNRATE"  -c 1000 -t 60000
+> -a 10.10.10.2 -rp 8999 -T UDP -C $DOWNRATE  -c 1000 -t 60000
 
-> -a 10.10.10.3 -rp 8999 -T UDP -C "$DOWNRATE" -c 1000 -t 60000
+> -a 10.10.10.3 -rp 8999 -T UDP -C $DOWNRATE -c 1000 -t 60000
 
-> -a 10.10.10.4 -rp 8999 -T UDP -C "$DOWNRATE" -c 1000 -t 60000
+> -a 10.10.10.4 -rp 8999 -T UDP -C $DOWNRATE -c 1000 -t 60000
 
 END
 ```
