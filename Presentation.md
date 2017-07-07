@@ -127,7 +127,7 @@ Then, on the UL-generating nodes *i.e* node1-2,node1-3,node1-4, you would run e.
 Similarly if we want to send 3 flows of UDP packets with size 1000 bytes at the rate of $DOWNRATE from the Access Point on another AP terminal,to create the script file run the following commands:
 
 ```
-$ cat  >  script_file <<END
+$ cat  >  send-"$DOWNRATE".txt <<END
 
 > -a 10.10.10.2 -rp 8999 -T UDP -C $DOWNRATE  -c 1000 -t 60000
 
