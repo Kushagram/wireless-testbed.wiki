@@ -58,13 +58,15 @@ Then, run the following command to set up a WiFi AP with ESSID "wireless1" and p
 
 `create_ap -c 1 -n -g 10.10.10.1 wlan0 wireless1 secretpassword`
 
+**where -g flag helps you to explicitly assigh the desired IP address to the AP.**
+
 In the output you should see :
  
 `ap0: AP-ENABLED`
 
 Now let us connect each of the clients to this Access Point.
 
-**On one of the clients' terminal run the following commands(because running the following commands on multiple terminals of the same client would lead to multiple processes running in the background eventually leading to the failure of the wireless network)**:
+**On one of the clients' terminal run the following commands(because running the following commands on multiple terminals of the same client would lead to multiple processes running in the background eventually leading to the failure of the wireless interface)**:
 
 First set up a Wifi configuration file : 
 
@@ -84,7 +86,7 @@ Thereafter in order to assign the IP address to this node run :
 
 `ifconfig wlan0 10.10.10.X` 
 
-where X is the number to the right of the hyphen in node1-X. *e.g.: for node1-4 it would X would be 4*
+where X is the number to the right of the hyphen in node1-X. *e.g.: for node1-4,X would be 4*
 
 In order to check that all the client node have indeed got connected to the Access Point run the following command from the client node whose connectivity you want to verify:
 
