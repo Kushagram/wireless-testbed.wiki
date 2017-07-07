@@ -64,7 +64,7 @@ In the output you should see :
 
 Now let us connect each of the clients to this Access Point.
 
-On each of the clients' terminal run the following commands:
+On **one of the clients' terminal** run the following commands(because running the following commands on multiple terminals of the same client would lead to multiple processes running in the background eventually leading to the failure of the wireless network):
 
 First set up a Wifi configuration file : 
 
@@ -88,7 +88,7 @@ where X is the number to the right of the hyphen in node1-X. *e.g.: for node1-4 
 
 In order to check that all the client node have indeed got connected to the Access Point run the following command:
 
-`ping -c 1 node1-1`
+`ping -c 1 10.10.10.1`
 
 **Sending Traffic over the network**
 
