@@ -148,7 +148,7 @@ Then, your log files will be nicely named with all the details in them, e.g.
 
 In order to receive the above files run 
 
-`ITGRecv` 
+`ITGRecv -l "$UPRATE-$DOWNRATE-$TRIAL-$NODE-rx.log"` 
 
 on each of the client' receiving terminals.
 
@@ -156,11 +156,11 @@ After, all the ITGSend have finished sending the packets close all the receivers
 
 Next in order to analyze the bitrates of the packets sent run 
 
-`ITGDec "$UPRATE-$DOWNRATE-$TRIAL-$NODE-tx.log"` 
+`ITGDec "$UPRATE-$DOWNRATE-$TRIAL-$NODE-rx.log"` 
 
 on each of the clients' receiving terminals whereas run 
 
-`ITGDec "$UPRATE-$DOWNRATE-$TRIAL-$NODE-tx.log"` 
+`ITGDec "$UPRATE-$DOWNRATE-$TRIAL-$NODE-rx.log"` 
 
 on the AP's receiving terminal.
 
