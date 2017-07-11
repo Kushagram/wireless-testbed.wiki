@@ -185,7 +185,7 @@ All the above observations are probably due to the issue of congestion and unfai
  
 The graphical representation of data rate distribution in case of UDP packets is:
 
-
+![](https://drive.google.com/drive/my-drive)
 
 
   
