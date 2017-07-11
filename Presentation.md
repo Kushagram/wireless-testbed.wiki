@@ -188,7 +188,7 @@ The graphical representation of data rate distribution in case of UDP packets is
 https://user-images.githubusercontent.com/24861389/28075280-a6200a9e-6678-11e7-8dc7-6275376a0bd1.png
 
 
-The graphical representation of data rate distribution in case of TCP packets is :+1: 
+The graphical representation of data rate distribution in case of TCP packets is:
 
 https://user-images.githubusercontent.com/24861389/28075156-3d68abaa-6678-11e7-8128-4f003b848c96.png
 
