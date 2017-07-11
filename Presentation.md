@@ -171,7 +171,7 @@ In between trials of experiments with the same parameters, you would just change
 on all the nodes, and then run the same ITGSend commands (with the variable embedded in them!). When you start a new 
 set of parameters (four times), you would run the whole block of four lines to set all four variables.
 
-**Note down the lbits/sec value for each flow while at the same time ensuring that the percentage of packets dropped is negligible.**
+**Note down the kbits/sec value for each flow while at the same time ensuring that the percentage of packets dropped is negligible.**
 
 **Sending TCP traffic over the network**
 
@@ -185,7 +185,6 @@ All the above observations are probably due to the issue of congestion and unfai
  
 The graphical representation of data rate distribution in case of UDP packets is:
 
-![](https://drive.google.com/drive/my-drive)
 
 
   
