@@ -92,9 +92,9 @@ In order to check that all the client node have indeed got connected to the Acce
 
 `ping -c 1 10.10.10.1`
 
-**Sending Traffic over the network**
+**Sending UDP Traffic over the network**
 
-+ On the node that will generate the downlink traffic, create four separate "send.txt" files to begin with, and name  them according to the packet rate: `send-150.txt, send-300.txt, send-450.txt, send-600.txt`
++ On the node that will generate the downlink traffic, create four separate "send.txt" files to begin with, and name  them according to the packet rate: `send-150.txt, send-300.txt, send-450.txt, send-600.txt,send-750.txt,send-3000.txt,send-15000.txt`
 
 +     When you run the experiment, use bash variables to fill in the name of the node, the experiment parameters, and the trial number in the log file names. For example, at the beginning of an experiment run, you would run (on all the nodes):
 
@@ -118,7 +118,7 @@ Install D-ITG on each of the nodes using:
 
 For each flow of traffic you should run ITGSend on the sender node and ITGRecv on the receiver node.Hence for 3 uplink flows run ITGSend on each of the three 3 clients' terminal and and run ITGRecv on AP's terminal.For downlink we specify multiple flows in a script and run a single send session on the Access Point and 3 ITGRecv on each of the clients.
 
-Then, on the UL-generating nodes *i.e* node1-2,node1-3,node1-4, you would run e.g.
+Then,on the UL-generating nodes *i.e* node1-2,node1-3,node1-4, you would run e.g.
  
 `ITGSend -a 10.10.10.1 -rp 7555 -T UDP -C "$UPRATE" -c 1000 -t 60000 -x "$UPRATE-$DOWNRATE-$TRIAL-$NODE-rx.log" -l "$UPRATE-$DOWNRATE-$TRIAL-$NODE-tx.log"`
 
@@ -154,7 +154,7 @@ on each of the client' receiving terminals.
 
 After, all the ITGSend have finished sending the packets close all the receivers by using Ctrl-C.
 
-Next in order to analyze the bitrates of the packets sent run 
+Next in order to analyze the bitrates of the packets sent, run the following command: 
 
 `ITGDec "$UPRATE-$DOWNRATE-$TRIAL-$NODE-rx.log"` 
 
@@ -168,16 +168,23 @@ In between trials of experiments with the same parameters, you would just change
  
 `TRIAL=2`
  
-on all the nodes, and then run the same ITGSend commands (with the variable embedded in them!). When you start a new set of parameters (four times), you would run the whole block of four lines to set all four variables.
+on all the nodes, and then run the same ITGSend commands (with the variable embedded in them!). When you start a new 
+set of parameters (four times), you would run the whole block of four lines to set all four variables.
+
+**Note down the lbits/sec value for each flow while at the same time ensuring that the percentage of packets dropped is negligible.**
+
+**Sending TCP traffic over the network**
+
+Wherever the phrase UDP appears in the commands described in the previous section just replace them with the TCP phrase.Rest all the commands would be the same.
 
 ## Results
 
-We can notice that as the total demand increases the existing CSMA/CA protocol which forms the basis of operation is designed such that it favours the uplink traffic volume which is clearly evident from the line graph obtained from the data set.The graph has been obtained using a software known as `plotly`. Note that for higher total demand values, the share of uplink traffic is more than that of downlink traffic.
-
-We notice that as the total traffic generated remains within the bounds of total available bandwidth the uplink to downlink ratio increases steadily, but for values of traffic beyond the available bandwidth the effect of uplink traffic domination over downlink traffic becomes predominant.Further for any small increase in total traffic the downlink is significantly starved by the uplink.Hence the uplink to downlink ratio increases at a sharp rate which is evident from the slope of the third line.
+We can notice that as the total demand increases the existing CSMA/CA protocol which forms the basis of operation is designed such that it favours the uplink traffic volume which is clearly evident from the bar graph obtained from the data set.The graph has been obtained using a software known as `plotly`. Note that for higher total demand values, the share of uplink traffic is more than that of downlink traffic.
 
 All the above observations are probably due to the issue of congestion and unfairness that is inherited from the CSMA/CA protocol since the access to the channels is random *i.e.* all the stations have equal probability of getting access to the channel. 
  
+The graphical representation of data rate distribution in case of UDP packets is:
+
 
 
 
